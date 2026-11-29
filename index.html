@@ -389,7 +389,58 @@ async function loadFollowCounts(){
  $('#fbio').textContent=d.b||'';$('#fage').textContent=d.g?d.g+' سنة':'';const sk=$('#fstk'),n=p&&+p.st||0;sk.hidden=!n;if(n){sk.querySelector('.fs').innerHTML=flame(n,44);$('#fsn').textContent=n+' يوم متتالي'}
  const A=$('#fact');A.textContent='';
  if(s.c=='room'&&u!=ME.u){const b=h('button','btn','انضمام لغرفته');b.onclick=()=>{A.textContent='';const i=h('input');i.placeholder='اكتب كلمة سر الغرفة';const g=h('button','btn','ادخل'),m=h('p','err');g.style.marginTop='8px';g.onclick=async()=>{const pw=i.value.trim().toLowerCase();if(!pw)return;if('gh-'+await hash(pw)!==p.k){m.textContent='كلمة السر غلط';return}$('#fr').hidden=1;go('rooms',1);enter(pw)};A.append(i,g,m);i.focus()};A.append(b)}
- else A.append(h('div','note',u==ME.u?'ده إنت!':s.c=='off'?'صاحبك مش في غرفة دلوقتي.':'صاحبك أونلاين بس مش في غرفة.'));$('#fr').hidden=0}
+ else A.append(h('div','note',u==ME.u?'ده إنت!':s.c=='off'?'صاحبك مش في غرفة دلوقتي.':'صاحبك أونلاين بس مش في غرفة.'));
+followButton(u,A);
+$('#fr').hidden=0
+}
+
+async function followButton(u,A){
+  if(!ME || u===ME.u)return;
+
+  const b=h('button','btn','جاري التحميل...');
+  b.style.cssText='width:100%;margin-top:12px';
+  b.disabled=true;
+  A.append(b);
+
+  try{
+    let following=await api('follows/'+ME.u+'/'+u)==true;
+
+    const update=()=>{
+      b.textContent=following?'إلغاء المتابعة':'＋ متابعة';
+      b.disabled=false;
+    };
+    update();
+
+    b.onclick=async()=>{
+      b.disabled=true;
+      try{
+        if(following){
+          await Promise.all([
+            api('follows/'+ME.u+'/'+u,'DELETE'),
+            api('followers/'+u+'/'+ME.u,'DELETE')
+          ]);
+          following=false;
+        }else{
+          await Promise.all([
+            api('follows/'+ME.u+'/'+u,'PUT',true),
+            api('followers/'+u+'/'+ME.u,'PUT',true)
+          ]);
+          following=true;
+        }
+        update();
+        await loadFollowCounts();
+        toast(following?'أنت تتابع هذا الحساب الآن':'تم إلغاء المتابعة');
+      }catch(e){
+        b.disabled=false;
+        toast('حصل خطأ، حاول مرة تانية');
+        console.error(e);
+      }
+    };
+  }catch(e){
+    b.textContent='تعذر تحميل المتابعة';
+    b.disabled=true;
+  }
+}
 $('#fclose').onclick=()=>$('#fr').hidden=1;$('#fr').onclick=e=>{if(e.target.id=='fr')$('#fr').hidden=1};
 /* tabs */
 const TABS=['tasks','pomodoro','rooms','summary'];let cur='';
