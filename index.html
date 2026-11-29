@@ -455,4 +455,20 @@ function rSum(){const B=$('#sbody');B.textContent='';const now=new Date();
   B.append(stats(tot,best&&best.s?[[best.l,'أفضل فترة مذاكرة']]:[]),bars(items))}}
 /* init */
 setP(PS.f,PS.b);rTasks();newSugg();drawP();go(location.hash.slice(1)||'tasks');rStreak();if(ME){showMe();verifyMe();typeG();hb()}else{$('#auth').hidden=0;step(0)}
-</script></body></html>
+$('#logout').onclick = async () => {
+  if (!confirm('هل أنت متأكد أنك تريد تسجيل الخروج؟')) return;
+
+  try {
+    await auth.signOut();
+    ME = null;
+    S.set('gh_me', null);
+    $('#prof').hidden = true;
+    $('#fr').hidden = true;
+    $('#auth').hidden = false;
+    toast('تم تسجيل الخروج بنجاح');
+  } catch (e) {
+    toast('حصل خطأ أثناء تسجيل الخروج');
+    console.error(e);
+  }
+};
+  </script></body></html>
