@@ -427,7 +427,8 @@ $('#fav').textContent='';
 $('#fav').append(av(d.p,d.n));
 $('#fname').textContent=d.n||u;
 $('#fun').textContent='@'+u;
- $('#fbio').textContent=d.b||'';$('#fage').textContent=d.g?d.g+' سنة':'';const sk=$('#fstk'),n=p&&+p.st||0;sk.hidden=!n;if(n){sk.querySelector('.fs').innerHTML=flame(n,44);$('#fsn').textContent=n+' يوم متتالي'}
+ loadFriendFollowCounts(u);
+  $('#fbio').textContent=d.b||'';$('#fage').textContent=d.g?d.g+' سنة':'';const sk=$('#fstk'),n=p&&+p.st||0;sk.hidden=!n;if(n){sk.querySelector('.fs').innerHTML=flame(n,44);$('#fsn').textContent=n+' يوم متتالي'}
  const A=$('#fact');A.textContent='';
  if(s.c=='room'&&u!=ME.u){const b=h('button','btn','انضمام لغرفته');b.onclick=()=>{A.textContent='';const i=h('input');i.placeholder='اكتب كلمة سر الغرفة';const g=h('button','btn','ادخل'),m=h('p','err');g.style.marginTop='8px';g.onclick=async()=>{const pw=i.value.trim().toLowerCase();if(!pw)return;if('gh-'+await hash(pw)!==p.k){m.textContent='كلمة السر غلط';return}$('#fr').hidden=1;go('rooms',1);enter(pw)};A.append(i,g,m);i.focus()};A.append(b)}
  else A.append(h('div','note',u==ME.u?'ده إنت!':s.c=='off'?'صاحبك مش في غرفة دلوقتي.':'صاحبك أونلاين بس مش في غرفة.'));
