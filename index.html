@@ -354,7 +354,9 @@ let AV2=null;
 function setRing(el,M){el.textContent='';el.append(av(M.p,M.n))}
 function upd(){const M={n:$('#xn').value.trim(),u:ME.u,p:AV2||ME.p,b:$('#xb').value.trim(),g:$('#xg').value},c=comp(M);$('#xring').style.setProperty('--p',c.pct);$('#xbar').style.width=c.pct+'%';cnt($('#xpct'),c.pct);$('#xhint').textContent=c.miss.length?'كمّل: '+c.miss.join('، '):'ملفك مكتمل 100%، تحفة!';$('#xname').textContent=M.n||ME.n}
 $('#me').onclick=()=>{if(!ME)return;AV2=null;$('#xun').textContent='@'+ME.u;$('#xn').value=ME.n||'';$('#xb').value=ME.b||'';$('#xg').value=ME.g||'';$('#xerr').textContent='';setRing($('#xring'),ME);$('#xring').style.setProperty('--p',0);$('#xbar').style.width='0';$('#xpct')._v=0;$('#xstk').innerHTML=flame(ST.n,60);
- const x=nextT(ST.n);$('#xst').textContent='';$('#xst').append(h('b',null,ST.n+' يوم متتالي • '+TIERS[tierOf(ST.n)].n),h('div','note',(x?'باقي '+(x.m-ST.n)+' يوم على «'+x.n+'»':'وصلت لأعلى مستوى')+' • أطول استريك: '+(ST.best||ST.n)));$('#prof').hidden=0;setTimeout(upd,120)};
+ const x=nextT(ST.n);$('#xst').textContent='';$('#xst').append(h('b',null,ST.n+' يوم متتالي • '+TIERS[tierOf(ST.n)].n),h('div','note',(x?'باقي '+(x.m-ST.n)+' يوم على «'+x.n+'»':'وصلت لأعلى مستوى')+' • أطول استريك: '+(ST.best||ST.n)));$('#prof').hidden=0;
+loadFollowCounts();
+setTimeout(upd,120)
 ['#xn','#xb','#xg'].forEach(i=>$(i).oninput=upd);
 $('#xclose').onclick=()=>$('#prof').hidden=1;$('#prof').onclick=e=>{if(e.target.id=='prof')$('#prof').hidden=1};
 $('#xf').onchange=e=>resizeImg(e.target.files[0],d=>{AV2=d;setRing($('#xring'),{p:d,n:ME.n});upd()});
