@@ -299,8 +299,8 @@ const api = async (p, m, b, qs) => {
   if (!r.ok) throw r.status;
   return r.json();
 };
-const okImg=p=>typeof p=='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
-function av(p,n){if(okImg(p)){const i=h('img','av');i.src=p;return i}const d=h('span','av',(n||'?')[0]);d.style.cssText='display:inline-flex;align-items:center;justify-content:center';return d}
+const okImg=p=>typeof p=='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(p);
+function av(p,n){if(okImg(p)){const i=h('img','av');i.src=p;return i}const d=h('span','av',(n||'?')[0]);d.style.cssText='display:inline-flex;align-items:center;justify-content:center;flex-shrink:0';return d}
 function chip(pr,u){const s=h('span','peer');s.append(av(pr.p,pr.n),document.createTextNode((pr.n||u)+' @'+u));return s}
 function comp(M){const it=[['الاسم',20,!!M.n],['اليوزر نيم',20,!!M.u],['صورة البروفايل',25,!!M.p],['النبذة',20,!!M.b],['العمر',15,!!M.g]];return{pct:it.reduce((a,x)=>a+(x[2]?x[1]:0),0),miss:it.filter(x=>!x[2]).map(x=>x[0]+' (+'+x[1]+'%)')}}
 const showMe=()=>{const m=$('#me');m.textContent='';const w=h('span','avr');w.style.setProperty('--p',0);w.append(av(ME.p,ME.n));m.append(w,h('span',null,ME.n));setTimeout(()=>w.style.setProperty('--p',comp(ME).pct),80)};
