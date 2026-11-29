@@ -652,4 +652,14 @@ $('#logout').onclick = async () => {
     console.error(e);
   }
 };
-  </script></body></html>
+  </script> 
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/gppa/sw.js')
+      .then(() => console.log('Ghafeloon App Ready'))
+      .catch(err => console.error('App Error:', err));
+  });
+}
+</script>
+</body></html>
