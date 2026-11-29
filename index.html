@@ -231,25 +231,6 @@ footer{text-align:center;color:#51608a;font-size:.82rem;margin-top:30px}
 <div class="sk" id="fstk" hidden><span class="fs"></span><b id="fsn"></b></div><div id="fact" style="margin-top:12px"></div></div></div></div><div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-$('#logout').onclick = async () => {
-  if (!confirm('هل أنت متأكد أنك تريد تسجيل الخروج؟')) return;
-
-  try {
-    await auth.signOut();
-
-    ME = null;
-    S.set('gh_me', null);
-
-    $('#prof').hidden = true;
-    $('#fr').hidden = true;
-    $('#auth').hidden = false;
-
-    toast('تم تسجيل الخروج بنجاح');
-  } catch (e) {
-    toast('حصل خطأ أثناء تسجيل الخروج');
-    console.error(e);
-  }
-};
   <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
