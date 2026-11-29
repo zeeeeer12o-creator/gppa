@@ -228,7 +228,43 @@ function ev(y,x){log.push({t:Date.now(),y,x});if(log.length>900)log.splice(0,log
 /* profile + server */
 const DB_URL='https://ghafeloon-default-rtdb.europe-west1.firebasedatabase.app';/* Firebase Realtime Database: Belgium (europe-west1) */
 let ME=S.get('gh_me',null),AV=null;const UC={};
-const api=async(p,m,b,qs)=>{const r=await fetch(DB_URL.replace(/\/$/,'')+'/'+p+'.json'+(qs?'?'+qs:''),{method:m||'GET',headers:b!==undefined?{'Content-Type':'application/json'}:undefined,body:b!==undefined?JSON.stringify(b):undefined});if(!r.ok)throw r.status;return r.json()};
+const firebaseConfig = {
+  apiKey: "AIzaSyDDk9v_jShepEEdZsGzh32MYA7H-zoImC0",
+  authDomain: "ghafeloon.firebaseapp.com",
+  databaseURL: DB_URL,
+  projectId: "ghafeloon",
+  storageBucket: "ghafeloon.firebasestorage.app",
+  messagingSenderId: "1002761257071",
+  appId: "1:1002761257071:web:057283642433b39e7b4d9a"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+
+const api = async (p, m, b, qs) => {
+  if (!auth.currentUser) {
+    await auth.signInAnonymously();
+  }
+
+  const token = await auth.currentUser.getIdToken();
+
+  let url = DB_URL.replace(/\/$/, '') + '/' + p + '.json';
+
+  if (qs) url += '?' + qs + '&auth=' + encodeURIComponent(token);
+  else url += '?auth=' + encodeURIComponent(token);
+
+  const r = await fetch(url, {
+    method: m || 'GET',
+    headers: b !== undefined
+      ? {'Content-Type': 'application/json'}
+      : undefined,
+    body: b !== undefined ? JSON.stringify(b) : undefined
+  });
+
+  if (!r.ok) throw r.status;
+  return r.json();
+};
 const okImg=p=>typeof p=='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
 function av(p,n){if(okImg(p)){const i=h('img','av');i.src=p;return i}const d=h('span','av',(n||'?')[0]);d.style.cssText='display:inline-flex;align-items:center;justify-content:center';return d}
 function chip(pr,u){const s=h('span','peer');s.append(av(pr.p,pr.n),document.createTextNode((pr.n||u)+' @'+u));return s}
