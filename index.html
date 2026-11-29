@@ -140,6 +140,21 @@ input:focus,select:focus{border-color:var(--b);box-shadow:0 0 0 4px #2f6bff2b}
 .pbody{padding:10px 20px 22px}.cmp{margin:14px 0 6px}.cmp .pb{margin:6px 0}#xbar{transition:width .9s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#2f6bff,#8fc0ff,#2f6bff);background-size:200% 100%;animation:sh 2.5s linear infinite}
 footer{text-align:center;color:#51608a;font-size:.82rem;margin-top:30px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* تنظيم نتائج البحث */
+.srch {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+}
+
+#sres {
+  position: static !important;
+  width: 100%;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
 </style></head><body>
 <div class="bg"><i></i><i></i></div>
 <div class="wrap">
