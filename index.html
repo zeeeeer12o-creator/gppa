@@ -430,6 +430,52 @@ async function loadFriendFollowCounts(u){
     console.error('Friend follow counts:',e);
   }
 }
+async function showMyFollows(type){
+  if(!ME)return;
+
+  const box=$('#myFollowList');
+  const items=$('#myFollowItems');
+  const title=$('#myFollowTitle');
+
+  box.hidden=false;
+  items.textContent='جاري التحميل...';
+  title.textContent=type==='following'?'الأشخاص اللي بتتابعهم':'الأشخاص اللي بيتابعوك';
+
+  try{
+    const data=await api((type==='following'?'follows/':'followers/')+ME.u);
+    const users=Object.keys(data||{});
+
+    items.textContent='';
+
+    if(!users.length){
+      items.textContent='مفيش حد لسه';
+      return;
+    }
+
+    for(const u of users){
+      const d=await prof(u);
+      const item=h('div','row');
+      item.style.cssText='display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--bd);';
+
+      const pic=av(d.p,d.n);
+      const info=h('div');
+      const name=h('b');
+      name.textContent=d.n||u;
+      const username=h('div','note');
+      username.textContent='@'+u;
+
+      info.append(name,username);
+      item.append(pic,info);
+      items.append(item);
+    }
+  }catch(e){
+    console.error(e);
+    items.textContent='حصل خطأ أثناء تحميل القائمة';
+  }
+}
+
+$('#showFollowing').onclick=()=>showMyFollows('following');
+$('#showFollowers').onclick=()=>showMyFollows('followers');
 function openF(u,d,p,ref){
 const s=status(p,ref);
 $('#fav').textContent='';
