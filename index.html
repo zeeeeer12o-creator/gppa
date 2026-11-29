@@ -206,13 +206,40 @@ footer{text-align:center;color:#51608a;font-size:.82rem;margin-top:30px}
 <div class="cmp"><div class="row" style="justify-content:space-between"><b>اكتمال الملف الشخصي</b><b id="xpct">0%</b></div><div class="pb"><i id="xbar"></i></div><div class="note" id="xhint"></div></div>
 <div class="sk"><span id="xstk"></span><div id="xst"></div></div>
 <label>اسمك *</label><input id="xn" maxlength="24"><label>نبذة عنك</label><input id="xb" maxlength="100"><label>العمر</label><input id="xg" type="number" min="5" max="99"><label>تغيير الصورة</label><input id="xf" type="file" accept="image/*">
-<p class="err" id="xerr"></p><button class="btn" id="xsave" style="width:100%">حفظ</button></div></div></div>
+<p class="err" id="xerr"></p>
+
+<button class="btn" id="xsave" style="width:100%">حفظ</button>
+
+<button class="btn" id="logout" style="width:100%;margin-top:10px;background:#a83232">
+تسجيل الخروج
+</button>
+
+</div></div></div>
 <div id="fr" hidden><div class="pc"><div class="cover"></div><button class="xcl" id="fclose">✕</button><div class="pav"><div class="ringp" id="fav" style="--p:100"></div></div>
 <div class="pbody" style="text-align:center"><h2 id="fname" style="margin:8px 0 0"></h2><div class="note" id="fun" dir="ltr"></div><div id="fst" class="spill"></div><p id="fbio" style="color:var(--tx);margin:10px 0 4px"></p><div class="note" id="fage"></div>
 <div class="sk" id="fstk" hidden><span class="fs"></span><b id="fsn"></b></div><div id="fact" style="margin-top:12px"></div></div></div></div><div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script>
+$('#logout').onclick = async () => {
+  if (!confirm('هل أنت متأكد أنك تريد تسجيل الخروج؟')) return;
+
+  try {
+    await auth.signOut();
+
+    ME = null;
+    S.set('gh_me', null);
+
+    $('#prof').hidden = true;
+    $('#fr').hidden = true;
+    $('#auth').hidden = false;
+
+    toast('تم تسجيل الخروج بنجاح');
+  } catch (e) {
+    toast('حصل خطأ أثناء تسجيل الخروج');
+    console.error(e);
+  }
+};
+  <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
