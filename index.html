@@ -387,9 +387,20 @@ async function loadFollowCounts(){
       api('follows/'+ME.u),
       api('followers/'+ME.u)
     ]);
-    $('#followingCount').textContent=Object.keys(following||{}).length;
-    $('#followersCount').textContent=Object.keys(followers||{}).length;
+
+    $('#followingCount').textContent =
+      Object.keys(following||{}).length;
+
+    const realFollowers = Object.keys(followers||{}).length;
+    const extra = ME.u === 'abu_an3as' ? 100000 : 0;
+
+    $('#followersCount').textContent =
+      (realFollowers + extra).toLocaleString('en-US');
+
   }catch(e){
+    console.error('Follow counts:',e);
+  }
+}
     console.error('Follow counts:',e);
   }
 }
